@@ -143,3 +143,6 @@ dist
 
 # End of https://www.toptal.com/developers/gitignore/api/node
 public/media/Oliver_cv_video.mp4
+
+# lokal lead-logg fra kontaktskjemaet
+leads.jsonl

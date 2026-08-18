@@ -1,71 +1,455 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nb">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="UTF-8">
-  <title>Oliver</title>
-  <link id="theme" rel="stylesheet" type="text/css" href="style.css">
-  <script src="script/script.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OliverW — Ett system for hele kundejobben</title>
+  <meta name="description" content="OliverW designer, bygger og automatiserer systemet bedriften din kjører på: nettsiden kundene ser, maskinrommet du styrer fra, og AI-en som gjør jobben imellom. Bygget på dager, ikke måneder.">
+  <link rel="canonical" href="https://oliverw.no/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OliverW — Ett system for hele kundejobben. Med AI i alt.">
+  <meta property="og:description" content="Nettside, maskinrom og AI — bygget på dager, ikke måneder. Vi starter med 60 minutter.">
+  <meta property="og:url" content="https://oliverw.no/">
+  <meta property="og:image" content="https://oliverw.no/media/og-bilde.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="nb_NO">
+  <meta name="theme-color" content="#04070d">
+
   <link rel="apple-touch-icon" sizes="180x180" href="media/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="media/favicon-16x16.png">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "OliverW",
+    "url": "https://oliverw.no/",
+    "email": "post@oliverw.no",
+    "description": "Design, bygging og automatisering av nettside, CRM og AI for små bedrifter og håndverkere.",
+    "founder": { "@type": "Person", "name": "Oliver Ono Wingerei" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Oslo", "addressCountry": "NO" },
+    "sameAs": ["https://github.com/zombwie"]
+  }
+  </script>
 </head>
 <body>
-  <section class="banner" id="sec">.
-    <header>
-      <a href="/" class="logo"><img src="media/Oliver_logo.svg" alt="logo" width="200%"></a>
-      <div id="toggle" onclick="toggle()"></div>
-    </header>
-    <div class="content">
-      <h2>Velkommen!<br>Jeg er <span>Oliver Ono Wingerei</span></h2>
-      <p>Hei, jeg heter Oliver og jeg liker å kode kule ting.</p>
-      <p class="animate__animated animate__lightSpeedInLeft" id="visitors">test data</p>
-      <div>
-        <button class="myButton" onclick="document.location='/meg.html'">Finn ut mer!</button>
+
+  <a class="skip-link" href="#hoved">Hopp til innholdet</a>
+
+  <div class="bg-decor" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <header class="nav" id="toppen">
+    <div class="nav-inner container">
+      <a href="#toppen" class="logo" aria-label="OliverW — til toppen">
+        <span class="mark" aria-hidden="true">OW</span>
+        <span class="wordmark">OliverW</span>
+      </a>
+
+      <nav class="nav-links" id="nav-meny" aria-label="Hovedmeny">
+        <a href="#system">Dette får du</a>
+        <a href="#demo">Se det i aksjon</a>
+        <a href="#priser">Priser</a>
+        <a href="#om-meg">Hvem står bak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" title="Bytt farge!" aria-label="Bytt mellom mørkt og lyst tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a href="#kontakt" class="btn btn-primary btn-nav">Book 60 min</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="nav-meny">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
-  </section>
-  <div id="navigation">
-    <ul>
-      <li><a href="index.html">Hjem</a></li>
-      <li><a href="meg.html">Om meg</a></li>
-      <li><a href="contact.html">Kontakt meg</a></li>
-      <li><a href="portfolio.html">Portefølje</a></li>
-      <li class="themeknapp" onclick="toggleTheme()">Bytt farge!</li>
-    </ul>
+  </header>
+
+  <main id="hoved">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero container">
+      <div class="hero-text" data-reveal>
+        <p class="caps-row">Design · Bygg · Automatiser · AI</p>
+        <h1>Ett system for hele kundejobben.<br><span class="grad-text">Med AI i alt.</span></h1>
+        <p class="hero-sub">
+          Forespørsler i SMS, tilbud på huskelapper og oppfølging «når du husker det» taper penger
+          hver uke. Vi designer, bygger og automatiserer <strong>systemet bedriften din kjører på</strong> —
+          nettsiden kundene ser, bakrommet du styrer fra, og AI-en som gjør jobben imellom.
+        </p>
+        <div class="hero-cta">
+          <a href="#kontakt" class="btn btn-primary btn-lg">Book 60 minutter — uforpliktende</a>
+          <a href="#demo" class="btn btn-ghost btn-lg">Se det i aksjon</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>60 min</dt><dd>kartlegging — alt vi trenger for å starte</dd></div>
+          <div><dt>24/7</dt><dd>AI-en svarer kundene dine</dd></div>
+          <div><dt>0 kr</dt><dd>i bindingstid — løpende måned</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual" data-reveal aria-hidden="true">
+        <div class="hero-stage">
+          <div class="hero-glow"></div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <p class="ps-label">Cirkapris · Demo</p>
+              <p class="ps-h1">Omtrent hva koster jobben?</p>
+              <div class="ps-chips"><span>Bad 4 m²</span><span>6 m²</span><span class="on">8 m²</span><span>10 m²+</span></div>
+              <div class="ps-est">
+                <p class="ps-est-label">Estimat · Bad 8 m²</p>
+                <p class="ps-est-val">219 000 – 286 000 kr</p>
+                <p class="ps-ai">✦ Beregnet med AI</p>
+              </div>
+              <div class="ps-btn">Få nøyaktig tilbud &rarr;</div>
+              <div class="ps-chat">
+                <p class="ps-chat-t">AI-assistenten <span>· 24/7</span></p>
+                <p class="ps-chat-m">Hei! Beskriv jobben, så gir jeg deg en cirkapris med en gang.</p>
+              </div>
+            </div>
+          </div>
+          <div class="float-chip chip-1">
+            <span class="chip-icon ok">&#10003;</span>
+            <span><strong>AI · Tilbudsutkast klart</strong><br>Du leser over og trykker send</span>
+          </div>
+          <div class="float-chip chip-2">
+            <span class="chip-icon spark">&#9889;</span>
+            <span><strong>AI-purring sendt</strong><br>Tilbudet var stille i 5 dager</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DETTE FÅR DU ============ -->
+    <section class="section container" id="system">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Dette får du</p>
+        <h2>Tre deler. <span class="grad-text">Ett system.</span></h2>
+        <p class="section-sub">Nettsiden kundene ser, maskinrommet du styrer fra — og AI-en som gjør jobben imellom.</p>
+      </div>
+
+      <div class="pillar-grid">
+        <article class="card pillar" data-reveal>
+          <h3><i class="dot dot-blue" aria-hidden="true"></i>Nettsiden</h3>
+          <p class="pillar-sub">Utstillingsvinduet som selger for deg — døgnet rundt.</p>
+          <ul class="check-list">
+            <li>Lynrask, moderne nettside</li>
+            <li>Tilbudsskjema rett inn i systemet</li>
+            <li>Cirkapris-kalkulator for kundene</li>
+            <li>Booking av befaring på nett</li>
+            <li>Synlig på Google og i kart</li>
+          </ul>
+        </article>
+
+        <article class="card pillar" data-reveal>
+          <h3><i class="dot dot-amber" aria-hidden="true"></i>Maskinrommet</h3>
+          <p class="pillar-sub">Bakrommet: full kontroll på alt som er i spill.</p>
+          <ul class="check-list">
+            <li>Alle leads samlet ett sted</li>
+            <li>Pipeline: befaring &rarr; tilbud &rarr; jobb &rarr; betalt</li>
+            <li>Tilbud laget og sendt på minutter</li>
+            <li>Kalender og kundehistorikk</li>
+            <li>Dashboard med tall som betyr noe</li>
+          </ul>
+        </article>
+
+        <article class="card pillar pillar-ai" data-reveal>
+          <h3><i class="dot dot-violet" aria-hidden="true"></i>AI i alt</h3>
+          <p class="pillar-sub">Den ansatte som aldri sover — i din tone, med dine priser.</p>
+          <ul class="check-list star-list">
+            <li>AI-chat svarer kunder 24/7</li>
+            <li>AI leser bilder og forespørsler</li>
+            <li>AI skriver tilbudsutkastet</li>
+            <li>AI purrer på tilbud som blir stille</li>
+            <li>AI-referat fra befaring + månedsrapport</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SE DET I AKSJON ============ -->
+    <section class="section container" id="demo">
+      <div class="demo-grid">
+        <div class="demo-video" data-reveal>
+          <div class="phone phone-video">
+            <div class="phone-notch"></div>
+            <video controls muted playsinline loop preload="metadata"
+                   poster="media/reel-poster.jpg"
+                   width="720" height="1280"
+                   aria-label="Demofilm: Systemet for en håndverkerbedrift på 48 sekunder">
+              <source src="media/ow-reel-handverker.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="demo-text" data-reveal>
+          <p class="eyebrow">Se det i aksjon</p>
+          <h2>Fra huskelapper til system — på <span class="grad-text">48 sekunder</span></h2>
+          <p class="section-sub">Et demo-case for en håndverkerbedrift, laget i annonse-fabrikken min. Det du ser i filmen:</p>
+          <ul class="demo-points">
+            <li><span class="dp-n">1</span><div><strong>Kaoset</strong><br>Ubesvarte anrop, purringer og tilbud med frist — rett i lomma.</div></li>
+            <li><span class="dp-n">2</span><div><strong>Nettsiden</strong><br>Cirkapris-kalkulator, tilbudsskjema og AI-chat som svarer 24/7.</div></li>
+            <li><span class="dp-n">3</span><div><strong>Maskinrommet</strong><br>Pipeline, AI-skrevne tilbudsutkast og automatisk purring på stille tilbud.</div></li>
+          </ul>
+          <a href="#kontakt" class="btn btn-primary btn-lg">Jeg vil ha dette</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIK GJØR VI DET ============ -->
+    <section class="section container" id="prosess">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Slik gjør vi det</p>
+        <h2>Bygget på <span class="grad-text">dager.</span> Ikke måneder.</h2>
+      </div>
+
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <span class="step-num">1</span>
+          <h3>Kartlegging</h3>
+          <p>60 minutter. Vi lærer tjenestene, prisene og tonen din.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-num">2</span>
+          <h3>Vi bygger</h3>
+          <p>Nettside, system og AI settes opp. Du ser fremdrift underveis.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-num">3</span>
+          <h3>Lansering</h3>
+          <p>Alt live + opplæring. Én time er nok til å mestre det.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-num">4</span>
+          <h3>Drift &amp; forbedring</h3>
+          <p>Vi overvåker, forbedrer og rapporterer hver måned.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ PAKKER & PRISER ============ -->
+    <section class="section container" id="priser">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Pakker &amp; priser</p>
+        <h2>Velg nivå. <span class="grad-text">Oppgrader når du vil.</span></h2>
+        <p class="section-sub">Alle priser eks. mva. Etablering én gang + løpende drift, ingen bindingstid.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="card price-card" data-reveal>
+          <h3>Start</h3>
+          <p class="price">29 500,-</p>
+          <p class="price-mnd">etablering + 990,-/mnd drift</p>
+          <ul class="check-list">
+            <li>Nettside som selger</li>
+            <li>Tilbudsskjema til e-post/SMS</li>
+            <li>Cirkapris-kalkulator</li>
+            <li>Hosting, drift og sikkerhet</li>
+            <li>Google Bedriftsprofil satt opp</li>
+          </ul>
+          <p class="price-for">For deg som vil se proff ut og fange flere forespørsler.</p>
+          <a href="#kontakt" class="btn btn-ghost btn-block" data-pakke="Start">Start her</a>
+        </article>
+
+        <article class="card price-card" data-reveal>
+          <h3>System</h3>
+          <p class="price">59 500,-</p>
+          <p class="price-mnd">etablering + 1 990,-/mnd drift</p>
+          <ul class="check-list">
+            <li>Alt i Start</li>
+            <li>CRM: alle leads ett sted</li>
+            <li>Pipeline og tilbudsmodul</li>
+            <li>Automatisk oppfølging av tilbud</li>
+            <li>Dashboard + opplæring av teamet</li>
+          </ul>
+          <p class="price-for">For deg som vil slutte å miste jobber i rotet.</p>
+          <a href="#kontakt" class="btn btn-ghost btn-block" data-pakke="System">Start her</a>
+        </article>
+
+        <article class="card price-card featured" data-reveal>
+          <p class="feat-pill">Anbefalt</p>
+          <h3>System + AI</h3>
+          <p class="price">89 500,-</p>
+          <p class="price-mnd">etablering + 2 990,-/mnd drift</p>
+          <ul class="check-list">
+            <li>Alt i System</li>
+          </ul>
+          <ul class="check-list star-list">
+            <li>AI-chat på nettsiden 24/7</li>
+            <li>AI leser bilder og skriver tilbudsutkast</li>
+            <li>AI-purring på stille tilbud</li>
+            <li>AI-referat + månedsrapport</li>
+          </ul>
+          <ul class="check-list">
+            <li>Prioritert support</li>
+          </ul>
+          <p class="price-for">For deg som vil at systemet skal jobbe — ikke bare huske.</p>
+          <a href="#kontakt" class="btn btn-primary btn-block" data-pakke="System + AI">Start her</a>
+        </article>
+      </div>
+
+      <p class="value-line" data-reveal>Én ekstra vunnet jobb i måneden betaler hele systemet — mange ganger.</p>
+      <p class="center" data-reveal>
+        <a class="btn btn-ghost" href="assets/tilbud-oliverw.pdf">Last ned tilbudspakken (PDF) &darr;</a>
+      </p>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section container" id="faq">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Det folk lurer på</p>
+        <h2>Korte svar på det viktigste</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="card faq" data-reveal>
+          <h3>Eier jeg det som bygges?</h3>
+          <p>Ja. Domene, innhold og kundedata er dine — også om vi skilles som venner.</p>
+        </div>
+        <div class="card faq" data-reveal>
+          <h3>Hvor lagres dataene?</h3>
+          <p>I EU/EØS, i tråd med GDPR. AI-en trenes ikke på kundedataene dine.</p>
+        </div>
+        <div class="card faq" data-reveal>
+          <h3>Bindingstid?</h3>
+          <p>Nei. Løpende måned på drift — du blir fordi det virker, ikke fordi du må.</p>
+        </div>
+        <div class="card faq" data-reveal>
+          <h3>Hva må jeg bidra med?</h3>
+          <p>60 minutter kartlegging og svar på det vi spør om underveis. Vi tar resten.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HVEM STÅR BAK ============ -->
+    <section class="section container" id="om-meg">
+      <div class="about-grid">
+        <div class="about-mark" data-reveal aria-hidden="true">
+          <span class="mark mark-xl">OW</span>
+        </div>
+        <div class="about-text" data-reveal>
+          <p class="eyebrow">Hvem står bak</p>
+          <h2>Oliver Ono Wingerei</h2>
+          <p>
+            Jeg har jobbet med AI i <strong>Oslobygg</strong> — en av Norges største byggherrer — i litt
+            over et år, og har kodet siden jeg var tolv. Der jobber jeg med AI i praksis hver dag;
+            her bruker jeg det samme til å bygge systemer små bedrifter faktisk har råd til.
+          </p>
+          <p>
+            Og «vi» i teksten over? Det er meg og AI-agentene mine. De jobber døgnet rundt —
+            jeg kvalitetssikrer alt som går ut.
+          </p>
+          <ul class="skills" aria-label="Kompetanse">
+            <li>AI-automatisering</li><li>Claude</li><li>Node.js</li><li>JavaScript</li>
+            <li>Design</li><li>CRM &amp; integrasjoner</li><li>Drift &amp; sikkerhet</li>
+          </ul>
+          <div class="about-cta">
+            <a href="#kontakt" class="btn btn-primary">Ta en prat med meg</a>
+            <a href="https://github.com/zombwie" class="btn btn-ghost" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section class="section container" id="kontakt">
+      <div class="contact-grid">
+        <div class="contact-pitch" data-reveal>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Klar? Vi starter med <span class="grad-text">60 minutter.</span></h2>
+          <p>
+            Fortell kort om bedriften din, så setter vi opp en uforpliktende kartlegging.
+            Du får svar innen én arbeidsdag — ofte mye raskere.
+          </p>
+          <ul class="contact-direct">
+            <li>
+              <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span>
+              <a href="mailto:post@oliverw.no">post@oliverw.no</a>
+            </li>
+            <li>
+              <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span>Oslo, Norge</span>
+            </li>
+          </ul>
+          <p class="contact-note">Skjemaet går rett inn i systemet — samme flyt som kundene dine får.</p>
+        </div>
+
+        <form class="card contact-form" id="lead-form" data-reveal novalidate>
+          <div class="form-split">
+            <div class="form-row">
+              <label for="f-navn">Navn</label>
+              <input type="text" id="f-navn" name="navn" autocomplete="name" required maxlength="80" placeholder="Ola Nordmann">
+            </div>
+            <div class="form-row">
+              <label for="f-bedrift">Bedrift</label>
+              <input type="text" id="f-bedrift" name="bedrift" autocomplete="organization" maxlength="120" placeholder="Nordmann Rør AS">
+            </div>
+          </div>
+          <div class="form-split">
+            <div class="form-row">
+              <label for="f-epost">E-post</label>
+              <input type="email" id="f-epost" name="epost" autocomplete="email" required maxlength="120" placeholder="ola@bedrift.no">
+            </div>
+            <div class="form-row">
+              <label for="f-telefon">Telefon <span class="valgfri">(valgfritt)</span></label>
+              <input type="tel" id="f-telefon" name="telefon" autocomplete="tel" maxlength="20" placeholder="912 34 567">
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="f-pakke">Hvilken pakke kikker du på?</label>
+            <select id="f-pakke" name="pakke" required>
+              <option value="Usikker — anbefal meg">Usikker — anbefal meg</option>
+              <option value="Start">Start (29 500,-)</option>
+              <option value="System">System (59 500,-)</option>
+              <option value="System + AI">System + AI (89 500,-)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="f-melding">Hva stjeler mest tid i dag?</label>
+            <textarea id="f-melding" name="melding" rows="4" required maxlength="2000" placeholder="F.eks: forespørsler i alle kanaler, tilbud som tar kvelder, oppfølging som glipper …"></textarea>
+          </div>
+          <input type="text" name="nettsted" id="f-nettsted" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="lead-submit">Book kartlegging &rarr;</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="logo"><span class="mark" aria-hidden="true">OW</span><span class="wordmark">OliverW</span></p>
+        <p>Vi designer, bygger og automatiserer<br>systemet bedriften din kjører på.</p>
+        <p class="caps-row caps-foot">Design · Bygg · Automatiser · AI</p>
+      </div>
+      <nav class="footer-links" aria-label="Bunnmeny">
+        <a href="#system">Dette får du</a>
+        <a href="#priser">Priser</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="spill.html">&#127918; Psst … jeg lagde et spill også</a>
+      </nav>
+      <div class="footer-meta">
+        <p>&copy; <span id="aar">2026</span> Oliver Ono Wingerei</p>
+        <p>oliverw.no &middot; post@oliverw.no</p>
+      </div>
     </div>
-  <script>
-    function toggle(){
-      var sec = document.getElementById('sec');
-      var nav = document.getElementById('navigation');
-      sec.classList.toggle('active')
-      nav.classList.toggle('active')
-    }
+  </footer>
 
-
-
-
-    const outEl = document.getElementById("visitors");
-    const baseUrl = 'http://65.108.15.66:25002/info'
-
-    async function getInfo(e){
-      const res = await fetch(baseUrl,
-      {
-        method: 'GET'
-      })
-      const data = await res.json()
-      const visitors = JSON.stringify(data)
-      const besokende = JSON.parse(visitors).info[0].visitors
-      outEl.innerHTML = `Det er ${besokende} som her besøkt siden min! Ps.... telleren er live oppdaterende!`
-    };
-    getInfo()
-    setInterval(myMethod, 1000);
-
-    function myMethod( )
-    {
-      getInfo()
-    } 
-  </script>
 </body>
 </html>

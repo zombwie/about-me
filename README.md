@@ -1,7 +1,8 @@
-# oliverw.no — portefølje og salgsmaskin
+# oliverw.no — Systemet
 
-Porteføljesiden til **Oliver Ono Wingerei**: nettsider og AI-automatisering.
-Siden er bygget for å selge automatisk — leads fra kontaktskjemaet går rett inn
+Nettsiden til **OliverW**: Vi designer, bygger og automatiserer systemet
+bedriften din kjører på — nettside, maskinrom (CRM) og AI i alt.
+Siden er selv bygget for å selge automatisk: leads fra skjemaet går rett inn
 i en AI-drevet salgsflyt (se [`cowork/SELG-AUTOMATISK.md`](cowork/SELG-AUTOMATISK.md)).
 
 ## Kom i gang
@@ -19,6 +20,8 @@ Siden kjører da på `http://localhost:3000` (eller porten du satte i `.env`).
 | Del | Hva den gjør |
 | --- | --- |
 | `public/` | Hele nettsiden — ren HTML/CSS/JS, ingen rammeverk eller byggesteg |
+| `public/assets/tilbud-oliverw.pdf` | Tilbudspakken (fra ow-ad-fabrikk) — lenket fra prisseksjonen |
+| `public/media/ow-reel-handverker.mp4` | Demo-reelen (komprimert til 1,9 MB for nett) |
 | `index.js` | Liten Express-server: serverer `public/` og tar imot leads på `POST /api/lead` |
 | `leads.jsonl` | Alle leads lagres lokalt her (gitignorert) — én JSON-linje per lead |
 | `cowork/` | Oppskriften på den automatiske salgsflyten med Claude Cowork |
@@ -27,6 +30,18 @@ Siden kjører da på `http://localhost:3000` (eller porten du satte i `.env`).
 (f.eks. GitHub Pages), faller skjemaet automatisk tilbake til å åpne
 e-postklienten med en ferdig utfylt `[LEAD]`-melding til `post@oliverw.no`.
 Salgsflyten fanger opp begge veiene inn.
+
+## Priser og innhold
+
+Pakkene og prisene på siden er hentet fra tilbudspakken (eks. mva):
+
+- **Start** — 29 500,- etablering + 990,-/mnd
+- **System** — 59 500,- etablering + 1 990,-/mnd
+- **System + AI** (anbefalt) — 89 500,- etablering + 2 990,-/mnd
+
+Endrer du prisene, endre dem tre steder: `public/index.html` (seksjonen
+`id="priser"`), tilbudspakken i ow-ad-fabrikk, og prompten i
+`cowork/SELG-AUTOMATISK.md` — så tilbyr aldri AI-en feil pris.
 
 ## ⚠️ Viktig: gamle hemmeligheter må roteres
 
@@ -42,20 +57,10 @@ og må regnes som lekket:
 Den nye koden leser alle hemmeligheter fra miljøvariabler og sjekker aldri noe
 slikt inn i git.
 
-## Endre priser og innhold
-
-Alt innhold ligger rett i `public/index.html` — søk etter det du vil endre:
-
-- **Priser**: seksjonen `id="tjenester"` (4 900 kr / 7 900 kr / 990 kr per mnd
-  er startpriser — juster dem til det du vil ta betalt).
-- **Tekster og prosjekter**: seksjonene `id="prosjekter"` og `id="om-meg"`.
-- **Domene**: `https://oliverw.no` er brukt i `<head>` (canonical og
-  og:-tagger) — bytt hvis siden skal ligge på et annet domene.
-
 ## Publisering
 
-- **Node-hosting** (som i dag): kjør `npm start` med `PORT` satt i `.env`.
+- **Node-hosting**: kjør `npm start` med `PORT` satt i `.env`.
 - **Statisk** (GitHub Pages, Netlify, Vercel, …): publiser innholdet i
   `public/` som det er. Repoet
-  [`zombwie/oliver-hoved`](https://github.com/zombwie/oliver-hoved) inneholder
+  [`zombwie/Oliver-hoved`](https://github.com/zombwie/Oliver-hoved) inneholder
   en Pages-klar kopi av den statiske siden.

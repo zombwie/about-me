@@ -60,13 +60,14 @@ app.post('/api/lead', async (req, res) => {
   }
 
   const b = req.body || {};
-  if (rensTekst(b.firma, 10)) return res.json({ ok: true }); // honningfelle: robot — lat som alt gikk bra
+  if (rensTekst(b.nettsted, 10)) return res.json({ ok: true }); // honningfelle: robot — lat som alt gikk bra
 
   const lead = {
     navn: rensTekst(b.navn, 80),
+    bedrift: rensTekst(b.bedrift, 120),
     epost: rensTekst(b.epost, 120),
+    telefon: rensTekst(b.telefon, 20),
     pakke: rensTekst(b.pakke, 40),
-    budsjett: rensTekst(b.budsjett, 40),
     melding: String(b.melding ?? '').trim().slice(0, 2000),
     mottatt: new Date().toISOString()
   };
@@ -88,12 +89,13 @@ app.post('/api/lead', async (req, res) => {
         body: JSON.stringify({
           embeds: [{
             title: `💰 Ny lead: ${lead.pakke}`,
-            color: 0x6de8ff,
+            color: 0x4da3ff,
             fields: [
               { name: 'Navn', value: lead.navn, inline: true },
+              { name: 'Bedrift', value: lead.bedrift || '—', inline: true },
               { name: 'E-post', value: lead.epost, inline: true },
-              { name: 'Budsjett', value: lead.budsjett || '—', inline: true },
-              { name: 'Melding', value: lead.melding.slice(0, 1000) }
+              { name: 'Telefon', value: lead.telefon || '—', inline: true },
+              { name: 'Hva stjeler mest tid', value: lead.melding.slice(0, 1000) }
             ],
             timestamp: lead.mottatt
           }]

@@ -78,11 +78,12 @@
   function lagLead() {
     return {
       navn: d.getElementById('f-navn').value.trim(),
+      bedrift: d.getElementById('f-bedrift').value.trim(),
       epost: d.getElementById('f-epost').value.trim(),
+      telefon: d.getElementById('f-telefon').value.trim(),
       pakke: d.getElementById('f-pakke').value,
-      budsjett: d.getElementById('f-budsjett').value,
       melding: d.getElementById('f-melding').value.trim(),
-      firma: d.getElementById('f-firma').value // honningfelle for roboter
+      nettsted: d.getElementById('f-nettsted').value // honningfelle for roboter
     };
   }
 
@@ -90,10 +91,11 @@
   function sendSomEpost(lead) {
     var emne = '[LEAD] ' + lead.pakke + ' — ' + lead.navn;
     var kropp = 'Navn: ' + lead.navn +
+      '\nBedrift: ' + (lead.bedrift || '—') +
       '\nE-post: ' + lead.epost +
+      '\nTelefon: ' + (lead.telefon || '—') +
       '\nPakke: ' + lead.pakke +
-      '\nBudsjett: ' + lead.budsjett +
-      '\n\nMelding:\n' + lead.melding;
+      '\n\nHva stjeler mest tid:\n' + lead.melding;
     window.location.href = 'mailto:post@oliverw.no?subject=' +
       encodeURIComponent(emne) + '&body=' + encodeURIComponent(kropp);
     visStatus('E-postklienten din åpnet seg med meldingen klar — bare trykk send!', 'ok');
@@ -104,7 +106,7 @@
     if (!skjema.reportValidity()) return;
 
     var lead = lagLead();
-    if (lead.firma) return; // robot — ignorer stille
+    if (lead.nettsted) return; // robot — ignorer stille
 
     sendKnapp.disabled = true;
     visStatus('Sender …', '');
@@ -122,7 +124,7 @@
       clearTimeout(stopp);
       if (!res.ok) throw new Error('serverfeil');
       skjema.reset();
-      visStatus('Mottatt! 🎉 Du hører fra meg innen 24 timer.', 'ok');
+      visStatus('Mottatt! 🎉 Du hører fra meg innen én arbeidsdag — ofte mye raskere.', 'ok');
     }).catch(function () {
       clearTimeout(stopp);
       // Statisk hosting eller server nede → e-post i stedet.

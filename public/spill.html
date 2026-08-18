@@ -1,93 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nb">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="UTF-8">
-  <title>Spill</title>
-  <link id="theme" rel="stylesheet" type="text/css" href="/style.css">
-  <script src="script/script.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klikkeren — et spill av Oliver W</title>
+  <meta name="description" content="Klikkeren: et lite klikkespill i ren JavaScript, kodet av Oliver. Tjen penger, oppgrader og lås opp hemmelige belønninger.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#060a13">
+
   <link rel="apple-touch-icon" sizes="180x180" href="media/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="media/favicon-16x16.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/game.js" defer></script>
 </head>
 <body>
-  
-  <section class="banner" id="sec">.
-    <header>
-      <a href="/" class="logo"><img src="media/Oliver_logo.svg" alt="logo" width="200%"></a>
-      <div id="toggle" onclick="toggle()"></div>
-    </header>
-    <div class="content">
-    <div class="rewardp" id="cheesy">
-      <div class="reward" onmousedown="cheld()" onmouseup="cunheld()">
-          <div class="rewardv">
-            <iframe width="400px" height="100%"  src="https://www.youtube.com/embed/-264niC6w1Y" title="Easy Som feirer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            <button class="myButton" id="ts" onclick="nomemesplayer()">Tilbake til spillet!</button>
-        </div>
+
+  <div class="bg-decor" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner container">
+      <a href="index.html" class="logo" aria-label="Oliver W — til forsiden">
+        <svg class="logo-svg" viewBox="0 0 494.07 173.56" role="img" aria-label="OliverW-logo">
+          <defs>
+            <linearGradient id="logoGrad" x1="210.57" y1="152.62" x2="270.27" y2="-21.84" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#6de8ff"/>
+              <stop offset=".12" stop-color="#62d1ed"/>
+              <stop offset=".36" stop-color="#4798c0"/>
+              <stop offset=".71" stop-color="#1d3d79"/>
+              <stop offset=".84" stop-color="#0c185c"/>
+            </linearGradient>
+          </defs>
+          <g id="logo-art">
+          <path fill="url(#logoGrad)" d="M311.83,124.72c-57.88,29.93-69.42,41.58-83.35,46.25-53.17,17.86-155.49-61.05-145.31-106.91C99.06-7.52,393.46-18.4,407.83,27.85c6.31,20.32-37.43,64.48-74.62,85.96-5.54,3.2-4.48,2.17-21.38,10.91Z"/>
+          <g fill="currentColor">
+            <path d="M0,80.5c0-9.72,3.59-17.28,10.76-22.69,7.17-5.41,17.16-8.12,29.97-8.12s23.24,2.66,30.34,7.98c7.1,5.32,10.65,12.77,10.65,22.35,0,6.96-1.55,12.66-4.65,17.11-3.1,4.45-7.59,7.92-13.45,10.39-5.86,2.48-13.17,3.71-21.92,3.71s-16.26-1.07-22.09-3.21c-5.83-2.14-10.55-5.52-14.18-10.15-3.62-4.63-5.43-10.42-5.43-17.37Zm24.37,.08c0,6.01,1.48,10.32,4.44,12.95,2.96,2.62,6.99,3.94,12.08,3.94s9.29-1.29,12.16-3.86c2.87-2.57,4.3-7.19,4.3-13.84,0-5.6-1.5-9.7-4.49-12.28-3-2.58-7.06-3.88-12.19-3.88s-8.86,1.31-11.84,3.94c-2.98,2.63-4.47,6.97-4.47,13.03Z"/>
+            <path d="M94.15,50.7h21.95v59.51h-21.95V50.7Z"/>
+            <path d="M130.9,50.7h21.9v11.24h-21.9v-11.24Zm0,16.4h21.9v43.11h-21.9v-43.11Z"/>
+            <path d="M160.33,67.1h22.78l11.08,27.32,11.5-27.32h22.1l-24.28,43.11h-19.42l-23.76-43.11Z"/>
+            <path d="M294.67,92.76h-43.9c.39,2.65,1.34,4.63,2.85,5.93,2.12,1.87,4.88,2.8,8.29,2.8,2.15,0,4.2-.41,6.13-1.22,1.18-.51,2.46-1.42,3.82-2.72l21.58,1.5c-3.3,4.33-7.28,7.44-11.94,9.32-4.66,1.88-11.35,2.82-20.07,2.82-7.57,0-13.52-.81-17.86-2.42-4.34-1.61-7.94-4.17-10.79-7.67-2.85-3.5-4.28-7.62-4.28-12.36,0-6.74,2.86-12.19,8.58-16.36,5.72-4.17,13.62-6.25,23.7-6.25,8.18,0,14.63,.93,19.37,2.8,4.73,1.87,8.34,4.57,10.81,8.12,2.48,3.55,3.71,8.16,3.71,13.84v1.87Zm-22.27-7.92c-.43-3.19-1.57-5.48-3.42-6.86-1.85-1.38-4.28-2.07-7.29-2.07-3.48,0-6.26,1.04-8.34,3.13-1.33,1.3-2.17,3.23-2.53,5.8h21.58Z"/>
+            <path d="M304.95,67.1h20.5v7.06c1.97-3.06,4.01-5.16,6.11-6.31,2.1-1.15,4.69-1.73,7.78-1.73s6.76,.76,10.6,2.27l-6.78,11.77c-2.58-.81-4.63-1.22-6.13-1.22-2.87,0-5.09,.89-6.67,2.68-2.26,2.52-3.39,7.23-3.39,14.13v14.45h-22v-43.11Z"/>
+            <path d="M383.72,50.7h23.15l8.33,33.32,12.2-33.32h23.07l12.23,33.27,8.34-33.27h23.03l-17.39,59.51h-23.9l-13.83-37.47-13.78,37.47h-23.9l-17.55-59.51Z"/>
+          </g>
+          </g>
+        </svg>
+      </a>
+
+      <nav class="nav-links" id="nav-meny" aria-label="Hovedmeny">
+        <a href="index.html#tjenester">Tjenester</a>
+        <a href="index.html#prosjekter">Prosjekter</a>
+        <a href="index.html#om-meg">Om meg</a>
+        <a href="spill.html" aria-current="page">Spillet</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" title="Bytt farge!" aria-label="Bytt mellom mørkt og lyst tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a href="index.html#kontakt" class="btn btn-primary btn-nav">Få tilbud</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="nav-meny">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
-    <div class="rewardp" id="quoutes">
-      <div class="reward" onmousedown="qheld()" onmouseup="qunheld()">
-          <div class="rewardv">
-            <div>
-                <div id="quoute" class="godeord">loading...</div>
-                <div id="qtitle" class="godeordt"></div>
-            </div>
-            <button class="myButton" id="qbutton" onclick="nyq()">Nye ord!</button>
-            <button class="myButton" id="ts" onclick="nomemesplayer()">Tilbake til spillet!</button>
-        </div>
+  </header>
+
+  <main class="game-main container">
+    <div class="game-head" data-reveal>
+      <p class="eyebrow">Easter egg</p>
+      <h1>Klikkeren</h1>
+      <p>Et lite spill jeg kodet i ren JavaScript — ingen biblioteker, bare kode.
+         Klikk deg til rikdom, oppgrader fabrikken og lås opp alle fire milepælene.
+         Fremgangen lagres i nettleseren din.</p>
+    </div>
+
+    <div class="card game-panel" data-reveal>
+      <div class="game-stats">
+        <div class="gs"><b id="g-penger">0</b><span>Penger</span></div>
+        <div class="gs"><b id="g-niva">1</b><span>Nivå</span></div>
+        <div class="gs"><b id="g-rate">1/s</b><span>Inntekt</span></div>
+        <div class="gs"><b id="g-tid">0:00</b><span>Spilletid</span></div>
+      </div>
+
+      <div class="progress" role="progressbar" aria-label="Fremgang mot neste oppgradering" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="g-progress">
+        <div class="progress-bar" id="g-bar">0%</div>
+      </div>
+      <p class="progress-label" id="g-kost">Neste oppgradering: 100 penger</p>
+
+      <div class="game-buttons">
+        <button class="btn btn-primary btn-click" id="g-klikk" type="button">Trykk meg! <span aria-hidden="true">+5</span></button>
+        <button class="btn btn-ghost" id="g-oppgrader" type="button">Oppgrader</button>
+      </div>
+
+      <ul class="milestones" id="g-milepaler" aria-label="Milepæler">
+        <li data-niva="5">Nivå 5 🔒</li>
+        <li data-niva="10">Nivå 10 🔒</li>
+        <li data-niva="15">Nivå 15 🔒</li>
+        <li data-niva="20">Nivå 20 🔒</li>
+      </ul>
+
+      <div class="game-reset">
+        <button type="button" id="g-reset">Nullstill spillet</button>
       </div>
     </div>
-    <div class="content">
-      <div class="rewardp" id="sokker">
-        <div class="reward" onmousedown="sheld()" onmouseup="sunheld()">
-            <div class="rewardv">
-              <iframe width="400px" height="100%" src="https://www.youtube.com/embed/BQ9TqfZPdC4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-              <button class="myButton" id="ts" onclick="nomemesplayer()">Tilbake til spillet!</button>
-          </div>
-        </div>
+
+    <div class="game-toast" id="g-toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="logo-svg" viewBox="0 0 494.07 173.56" aria-hidden="true">
+          <use href="#logo-art"></use>
+        </svg>
+        <p>Nettsider og AI-automatisering<br>som jobber for deg.</p>
       </div>
-    <div class="meme" id="cmeme">
-     <div class="memeMeny">
-      <div class="hvitoverskrift">Memes</div>
-      <button class="myButton" onclick="chesymeme()" id="meme1">Meme1</button>
-      <button class="myButton" onclick="godeord()" id="meme2">Gode ord</button>
-      <button class="myButton" onclick="sokker()" id="meme3">Sokker til jeg popper</button>
-      <button class="myButton" onclick="chesymeme()" id="meme4">Cheesy rapp</button>
-      <button class="myButton" onclick="nomeme()">Tilbake til spillet!</button>
-     </div>
-    </div>
-      <h2><span>Spillet!</span></h2>
-      <h2 id="penger">Penger:</h2>
-      <h2 id="spillertid">Spillertid: </h2>
-      <h2 id="nivå">Nivå: </h2>
-      <h2 id="kost"></h2>
-      <div id="bar">
-        <div id="iBar">1%</div>
+      <nav class="footer-links" aria-label="Bunnmeny">
+        <a href="index.html#tjenester">Tjenester</a>
+        <a href="index.html#prosjekter">Prosjekter</a>
+        <a href="index.html#om-meg">Om meg</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </nav>
+      <div class="footer-meta">
+        <p>&copy; <span id="aar">2026</span> Oliver Ono Wingerei</p>
+        <p>Bygget fra bunnen av meg selv — selvsagt.</p>
       </div>
-      <button class="myButton" onclick="trykk()">Trykk meg!</button>
-      <button class="myButton" id="oppgradering" onclick="oppgrader()"><div id="virt">oppgrader</div></button>
-      <button class="myButton" id="unlocker" onclick="mememesopp()"><div id="virt">Memes</div></button>
     </div>
-  </section>
-  <div id="navigation">
-    <ul>
-      <li><a href="index.html">Hjem</a></li>
-      <li><a href="meg.html">Om meg</a></li>
-      <li><a href="contact.html">kontakt meg</a></li>
-      <li><a href="portfolio.html">Portefølje</a></li>
-      <button class="themeknapp" onclick="toggleTheme()">Bytt farge!</button>
-      </label>
-    </ul>
-    </div>
-    <script>
-    function toggle(){
-      var sec = document.getElementById('sec');
-      var nav = document.getElementById('navigation');
-      sec.classList.toggle('active')
-      nav.classList.toggle('active')
-    }
-    </script>
-    <script src="script/game.js"></script>
+  </footer>
+
 </body>
 </html>
